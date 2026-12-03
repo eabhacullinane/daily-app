@@ -1,4 +1,4 @@
-const CACHE = 'vicalvi-v2';
+const CACHE = 'vicalvi-v3';
 const ASSETS = ['/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -14,6 +14,7 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return; // order form POSTs go straight to Netlify
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // let the live sheet fetch pass through untouched
 
